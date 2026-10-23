@@ -1,7 +1,13 @@
+import cardRedirects from "./lib/presentation-card-redirects.mjs";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
     return [
+      ...Object.entries(cardRedirects).flatMap(([previous, current]) => [
+        { source: `/business-cards/${previous}`, destination: `/business-cards/${current}`, permanent: true },
+        { source: `/business-cards/${previous}/contact.vcf`, destination: `/business-cards/${current}/contact.vcf`, permanent: true },
+      ]),
       { source: "/nosotros", destination: "/about", permanent: true },
       { source: "/servicios", destination: "/services", permanent: true },
       { source: "/contacto", destination: "/contact", permanent: true },

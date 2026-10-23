@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Copy, Download, Globe, Mail, MapPin, MessageCircle, Phone, QrCode, Share2, UserRound, UserRoundPlus, X } from "lucide-react";
-import { getCardInitials, getCardLinks } from "@/lib/presentation-cards";
+import { getCardDisplayName, getCardInitials, getCardLinks } from "@/lib/presentation-cards";
 import ambato from "@/public/banners/chimg-widescreen-v1.png";
 import styles from "./presentation-card.module.scss";
 
@@ -23,6 +23,7 @@ const serverViewport = () => false;
 
 export default function PresentationCard({ card }) {
   const { t } = useLanguage();
+  const displayName = getCardDisplayName(card);
   const links = [{
     id: "save-contact", type: "contact", label: "Guardar contacto", value: "Añádeme a tu agenda",
     href: `/business-cards/${encodeURIComponent(card.slug)}/contact.vcf`,
@@ -159,10 +160,10 @@ export default function PresentationCard({ card }) {
           <p className={styles.eyebrow}><span /> {t("PERSONAS QUE CONSTRUYEN CONTIGO")}</p>
           <div className={styles.profile}>
             <div className={styles.portrait}>
-              {card.photo ? <Image src={card.photo} alt={t(card.name)} fill sizes="180px" preload /> : <span aria-hidden="true">{getCardInitials(card.name)}</span>}
+              {card.photo ? <Image src={card.photo} alt={displayName} fill sizes="180px" preload /> : <span aria-hidden="true">{getCardInitials(displayName)}</span>}
             </div>
           </div>
-          <h1 id="card-name">{t(card.name)}</h1>
+          <h1 id="card-name">{displayName}</h1>
           {card.role && <p className={styles.role}>{t(card.role)}</p>}
           <p className={styles.intro}>{t("Las grandes ideas empiezan")}<br />{t("con una buena conversación.")}</p>
           <button className={styles.mobileNext} type="button" onClick={() => changePage(1)}>{t("Conectemos")} <ArrowRight size={18} aria-hidden="true" /></button>
@@ -181,7 +182,7 @@ export default function PresentationCard({ card }) {
               const ActionIcon = showWechatQr ? QrCode : link.download ? Download : ArrowUpRight;
               const content = <><span className={styles.icon}>{link.type === "whatsapp" ? <span className={styles.whatsappIcon} aria-hidden="true" /> : <Icon size={22} aria-hidden="true" />}</span><span className={styles.linkText}><strong>{t(link.label)}</strong>{showWechatQr ? <span>{t("Ver código QR para agregar contacto")}</span> : link.value && <span>{t(link.value)}</span>}</span>{link.href && <ActionIcon className={styles.arrow} size={20} aria-hidden="true" />}</>;
               return <li key={link.id} style={{ "--delay": `${index * 90 + 150}ms` }}>
-                {showWechatQr ? <button type="button" className={`${styles.channel} ${styles.wechatButton}`} aria-haspopup="dialog" onClick={() => { setQrShareError(""); setWechatQr(link); }}>{content}</button> : link.href ? <a className={`${styles.channel} ${primary ? styles.primary : ""}`} href={link.href} download={link.download} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>{content}</a> : <div className={styles.channel}>{content}</div>}
+                {link.disabled ? <button type="button" className={`${styles.channel} ${styles.disabledChannel}`} disabled>{content}</button> : showWechatQr ? <button type="button" className={`${styles.channel} ${styles.wechatButton}`} aria-haspopup="dialog" onClick={() => { setQrShareError(""); setWechatQr(link); }}>{content}</button> : link.href ? <a className={`${styles.channel} ${primary ? styles.primary : ""}`} href={link.href} download={link.download} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>{content}</a> : <div className={styles.channel}>{content}</div>}
               </li>;
             })}
           </ul>
@@ -203,12 +204,12 @@ export default function PresentationCard({ card }) {
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.currentTarget.close();
     }}>
       <div className={styles.qrHeader}>
-        <div><h2 id="wechat-qr-title">WeChat</h2><p>{card.name}</p></div>
+        <div><h2 id="wechat-qr-title">WeChat</h2><p>{displayName}</p></div>
         <button type="button" className={styles.qrClose} aria-label={t("Cerrar")} onClick={() => qrDialog.current.close()}><X size={22} aria-hidden="true" /></button>
       </div>
       <p id="wechat-qr-instructions" className={styles.qrInstructions}>{t("Abre WeChat y escanea este QR. Si estás en el mismo teléfono, guarda la imagen y selecciónala desde el escáner de WeChat.")}</p>
       {wechatQr && <>
-        <Image className={styles.qrImage} src={wechatQr.qrImage} alt={t("Código QR de WeChat de {name}", { name: card.name })} width={600} height={600} unoptimized />
+        <Image className={styles.qrImage} src={wechatQr.qrImage} alt={t("Código QR de WeChat de {name}", { name: displayName })} width={600} height={600} unoptimized />
         {qrShare?.src === wechatQr.qrImage && <button type="button" className={styles.qrDownload} disabled={qrShareBusy} onClick={shareQrImage}><Share2 size={18} aria-hidden="true" />{t("Compartir imagen")}</button>}
         <p className={styles.qrSaveHelp}>{t("Para guardarla en Fotos o Galería, usa Compartir imagen y elige la opción de guardar si aparece. También puedes mantener pulsado el QR o abrir la imagen para ver las opciones del navegador.")}</p>
         <a className={styles.qrOpenImage} href={wechatQr.qrImage} target="_blank" rel="noopener noreferrer">{t("Abrir imagen para guardar")}</a>

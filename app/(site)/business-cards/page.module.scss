@@ -6,6 +6,8 @@
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
 .preview { display: block; max-width: 400px; padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: white; }
 .preview:hover { border-color: var(--blue); }
+.portrait { position: relative; display: block; width: 112px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 12px; margin-bottom: 24px; background: #fff; }
+.portrait img { object-fit: cover; object-position: center top; }
 .initials { display: grid; place-items: center; width: 76px; height: 76px; background: var(--yellow); color: var(--blue); border-radius: 16px; font-size: 27px; font-weight: 700; margin-bottom: 24px; }
 .preview h2 { font-size: 25px; line-height: 1.2; margin: 7px 0; letter-spacing: -.03em; }
 .preview p { color: var(--muted); font-size: 14px; margin: 8px 0; }

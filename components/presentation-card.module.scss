@@ -327,6 +327,7 @@
 }
 
 .wechatButton { width: 100%; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.disabledChannel { width: 100%; color: #c3cee3; font: inherit; text-align: left; opacity: .6; cursor: not-allowed; }
 .wechatButton:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
 @media (hover: hover) { .wechatButton:hover { border-color: #f7e72799; background: #ffffff0d; } }
 .qrDialog {
