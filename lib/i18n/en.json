@@ -494,5 +494,8 @@
   "Código QR de la tarjeta de CHIMG": "QR code for the CHIMG business card",
   "Escanea para contactarnos y encontrar tu sucursal más cercana.": "Scan to contact us and find your nearest branch.",
   "Descargar QR": "Download QR",
-  "Ver tarjeta de la empresa": "View company business card"
+  "Ver tarjeta de la empresa": "View company business card",
+  "Lun–Vie": "Mon–Fri",
+  "Sáb": "Sat",
+  "Dom": "Sun"
 }

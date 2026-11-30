@@ -52,7 +52,15 @@ export default async function CompanyCardPage() {
                 <a className={styles.map} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.mapQuery)}`} target="_blank" rel="noopener noreferrer" aria-label={t("Cómo llegar a {name}", { name: branch.name })} title={t("Cómo llegar a {name}", { name: branch.name })}><MapPin size={20} aria-hidden="true" /><span>{t("Ver ubicación")}</span></a>
               </div>
               <p className={styles.address}>{branch.address}</p>
-              <div className={styles.hours} aria-label={t("Horarios de atención")}><Clock3 size={16} aria-hidden="true" /><div><p>{t(branch.weekdays)}</p><p>{t(branch.saturday)}</p><p>{t(branch.sunday)}</p></div></div>
+              <div className={styles.hours} aria-label={t("Horarios de atención")}>
+                <Clock3 size={16} aria-hidden="true" />
+                <div className={styles.hoursList}>
+                  {[{ value: branch.weekdays, label: "Lun–Vie" }, { value: branch.saturday, label: "Sáb" }, { value: branch.sunday, label: "Dom" }].map(({ value, label }) => <p key={label}>
+                    <span className={styles.hoursFull}>{t(value)}</span>
+                    <span className={styles.hoursCompact} title={t(value)}><span>{t(label)}</span><span>{value.split(" · ")[1]}</span></span>
+                  </p>)}
+                </div>
+              </div>
             </article>)}
           </div>
         </section>
