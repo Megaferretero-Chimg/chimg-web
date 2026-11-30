@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock3, Download, Globe, MapPin, Phone } from "lucide-react";
+import { Clock3, Globe, MapPin } from "lucide-react";
+import CompanyCardQr from "@/components/company-card-qr";
 import LanguageSelector from "@/components/language-selector";
 import WhatsAppIcon from "@/components/whatsapp-icon";
 import { getTranslator } from "@/lib/i18n/server";
@@ -36,43 +37,39 @@ export default async function CompanyCardPage() {
       </div>
 
       <div className={styles.content}>
-        <section aria-labelledby="customer-service-title">
-          <h2 id="customer-service-title" className={styles.sectionTitle}>{t("Atención al cliente")}</h2>
-          <div className={styles.contactActions}>
+        <div className={styles.information}>
+        <section className={styles.customerService} aria-label={t("Atención al cliente")}>
             <a className={styles.whatsapp} href={whatsappUrl(t("Hola, CHIMG. Me gustaría recibir información para mi proyecto."))} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={25} /><span><strong>{t("Escríbenos por WhatsApp")}</strong><span>{company.phone}</span></span>
             </a>
-            <a className={styles.phone} href={company.phoneHref}><Phone size={21} aria-hidden="true" /><span>{t("Llamar")}</span></a>
-          </div>
         </section>
 
         <section className={styles.branches} aria-labelledby="branches-title">
           <h2 id="branches-title" className={styles.sectionTitle}>{t("Nuestras sucursales")}</h2>
           <div className={styles.branchGrid}>
             {branches.map(branch => <article className={styles.branch} key={branch.name}>
-              <div className={styles.branchHeading}><MapPin size={22} aria-hidden="true" /><div><p>{t(branch.type)}</p><h3>{branch.name}</h3></div></div>
+              <div className={styles.branchHeading}><div><p>{t(branch.type)}</p><h3>{branch.name}</h3></div>
+                <a className={styles.map} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.mapQuery)}`} target="_blank" rel="noopener noreferrer" aria-label={t("Cómo llegar a {name}", { name: branch.name })} title={t("Cómo llegar a {name}", { name: branch.name })}><MapPin size={20} aria-hidden="true" /><span>{t("Ver ubicación")}</span></a>
+              </div>
               <p className={styles.address}>{branch.address}</p>
-              <div className={styles.hours}><Clock3 size={18} aria-hidden="true" /><div><h4>{t("Horarios de atención")}</h4><p>{t(branch.weekdays)}</p><p>{t(branch.saturday)}</p><p>{t(branch.sunday)}</p></div></div>
-              <a className={styles.map} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.mapQuery)}`} target="_blank" rel="noopener noreferrer" aria-label={t("Cómo llegar a {name}", { name: branch.name })}><MapPin size={18} aria-hidden="true" />{t("Ver ubicación")}</a>
+              <div className={styles.hours} aria-label={t("Horarios de atención")}><Clock3 size={16} aria-hidden="true" /><div><p>{t(branch.weekdays)}</p><p>{t(branch.saturday)}</p><p>{t(branch.sunday)}</p></div></div>
             </article>)}
           </div>
         </section>
 
+        </div>
+        <footer className={styles.footer}>
         <Link className={styles.website} href="/"><Globe size={21} aria-hidden="true" />{t("Visita nuestra web")}</Link>
+        <div className={styles.footerTools}>
         <nav className={styles.social} aria-label={t("Redes sociales")}>
           {socialLinks.map(network => <a key={network.name} href={network.href} target="_blank" rel="noopener noreferrer"
             title={network.name} aria-label={t("{name} de CHIMG (abre en otra pestaña)", { name: network.name })}>
             <span style={{ "--social-icon": `url("${network.icon}")` }} aria-hidden="true" />
           </a>)}
         </nav>
-        <details className={styles.qr}>
-          <summary>{t("Comparte nuestra tarjeta")}</summary>
-          <div className={styles.qrContent}>
-            <Image src="/business-cards/company/qr.png" alt={t("Código QR de la tarjeta de CHIMG")} width={240} height={240} />
-            <p>{t("Escanea para contactarnos y encontrar tu sucursal más cercana.")}</p>
-            <a href="/business-cards/company/qr.png" download="CHIMG-empresa-QR.png"><Download size={18} aria-hidden="true" />{t("Descargar QR")}</a>
-          </div>
-        </details>
+        <CompanyCardQr />
+        </div>
+        </footer>
       </div>
     </article>
   </main>;

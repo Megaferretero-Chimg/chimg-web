@@ -43,7 +43,7 @@ Los enlaces de ubicación abren una búsqueda en Google Maps con la dirección d
 
 ## Tarjetas de presentación
 
-- `/business-cards/company`: tarjeta independiente de la empresa con WhatsApp y llamadas de atención al cliente, sucursales, direcciones, horarios y enlaces a Google Maps. Usa los datos compartidos de `lib/site.js` y admite ES/EN. Se enlaza desde Contacto.
+- `/business-cards/company`: tarjeta independiente de la empresa con atención al cliente por WhatsApp, sucursales, direcciones, horarios, enlaces a Google Maps e iconos sociales. Usa los datos compartidos de `lib/site.js` y admite ES/EN. Se enlaza desde Contacto. Se ajusta a 100dvh, con contenido desplazable dentro de la tarjeta en pantallas pequeñas o con texto ampliado. El QR se abre en un diálogo y las animaciones de entrada respetan la preferencia de movimiento reducido.
 - `public/business-cards/company/qr.png` y `qr.svg`: QR con destino fijo `https://mega-chimg.com/business-cards/company`, en PNG de alta resolución y SVG para impresión. La tarjeta permite desplegar y descargar el PNG. El destino necesita que esta versión esté desplegada en el dominio; regenerar ambos archivos si cambia la URL.
 
 - `/business-cards`: directorio del equipo, accesible desde Contacto.
