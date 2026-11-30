@@ -45,7 +45,7 @@ export default async function CompanyCardPage() {
         </section>
 
         <section className={styles.branches} aria-labelledby="branches-title">
-          <h2 id="branches-title" className={styles.sectionTitle}>{t("Nuestras sucursales")}</h2>
+          <h2 id="branches-title" className={styles.sectionTitle}>{t("Visítanos en Ambato y Salcedo")}</h2>
           <div className={styles.branchGrid}>
             {branches.map(branch => <article className={styles.branch} key={branch.name}>
               <div className={styles.branchHeading}><div><p>{t(branch.type)}</p><h3>{branch.name}</h3></div>
