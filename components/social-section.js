@@ -2,12 +2,11 @@
 
 import { useLanguage } from "./language-selector";
 import { whatsappUrl } from "@/lib/site";
+import { socialLinks } from "@/lib/social-links";
 import styles from "./social-section.module.scss";
 
 const networks = [
-  { name: "Instagram", href: "https://www.instagram.com/megachimg/", icon: "/icons/instagram.svg" },
-  { name: "Facebook", href: "https://www.facebook.com/megachimg", icon: "/icons/facebook.svg" },
-  { name: "TikTok", href: "https://www.tiktok.com/@megachimg", icon: "/icons/tiktok.svg" },
+  ...socialLinks,
   { name: "WhatsApp", icon: "/icons/whastapp.svg" },
 ];
 

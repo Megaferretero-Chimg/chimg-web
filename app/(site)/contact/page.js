@@ -15,6 +15,7 @@ export default async function Page() {
   return (
     <main id="main-content">
       <PageBreadcrumb label="Contacto" />
+      <div className="container"><Link className="text-link" href="/business-cards/company">{t("Ver tarjeta de la empresa")}</Link></div>
       <section id="contact" className={`container ${styles.contact}`} aria-label={t("Contacto")}>
         <div className={styles.intro} data-reveal-group>
           <div className={styles.channels}>
