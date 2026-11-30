@@ -39,8 +39,8 @@ export default async function CompanyCardPage() {
       <div className={styles.content}>
         <div className={styles.information}>
         <section className={styles.customerService} aria-label={t("Atención al cliente")}>
-            <a className={styles.whatsapp} href={whatsappUrl(t("Hola, CHIMG. Me gustaría recibir información para mi proyecto."))} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon size={25} /><span><strong>{t("Escríbenos por WhatsApp")}</strong><span>{company.phone}</span></span>
+            <a className={styles.whatsapp} href={whatsappUrl(t("Hola, CHIMG. Me gustaría recibir información para mi proyecto."))} target="_blank" rel="noopener noreferrer" title={company.phone} aria-label={`${t("Escríbenos por WhatsApp")} · ${company.phone}`}>
+              <span className={styles.whatsappBadge}><WhatsAppIcon size={22} /></span><span>{t("Escríbenos por WhatsApp")}</span>
             </a>
         </section>
 
